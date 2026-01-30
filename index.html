@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aviator Predictor (Simulation)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background:#0f172a;
+      color:#e5e7eb;
+      text-align:center;
+      padding:20px;
+    }
+    button {
+      padding:12px 25px;
+      font-size:18px;
+      border:none;
+      border-radius:8px;
+      background:#22c55e;
+      color:#000;
+      cursor:pointer;
+    }
+    .card {
+      background:#020617;
+      padding:20px;
+      margin-top:20px;
+      border-radius:12px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>✈️ Aviator Predictor</h1>
+<p>Simulation & statistical analysis only</p>
+
+<button onclick="generateRound()">Generate Round</button>
+
+<div class="card">
+  <h3>Last Multiplier</h3>
+  <p id="last">-</p>
+
+  <h3>Risk Level</h3>
+  <p id="risk">-</p>
+</div>
+
+<script>
+function generateMultiplier() {
+  const r = Math.random();
+  if (r < 0.55) return (1 + Math.random()).toFixed(2);
+  if (r < 0.85) return (2 + Math.random() * 3).toFixed(2);
+  return (5 + Math.random() * 20).toFixed(2);
+}
+
+function analyzeRisk(m) {
+  if (m < 2) return "🔴 High Risk";
+  if (m < 5) return "🟡 Medium Risk";
+  return "🟢 Low Risk";
+}
+
+function generateRound() {
+  const m = parseFloat(generateMultiplier());
+  document.getElementById("last").innerText = m + "x";
+  document.getElementById("risk").innerText = analyzeRisk(m);
+}
+</script>
+
+</body>
+</html>
